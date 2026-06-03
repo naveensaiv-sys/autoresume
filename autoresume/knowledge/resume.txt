@@ -1,0 +1,30 @@
+# John Doe
+San Francisco, CA | john.doe@email.com | linkedin.com/in/johndoe | github.com/johndoe
+
+## Professional Summary
+AI Engineer with 5+ years building production ML systems and LLM-powered applications.
+Experienced with Python, agent frameworks, RAG pipelines, and cloud deployment on AWS/GCP.
+
+## Experience
+
+### AI Engineer — TechCorp (2022–Present)
+- Built multi-agent workflows with CrewAI and LangChain serving 10K+ monthly users
+- Designed RAG pipelines reducing support ticket resolution time by 40%
+- Deployed LLM microservices on Kubernetes with sub-200ms p95 latency
+- Collaborated with product teams to ship 3 AI features from prototype to production
+
+### Machine Learning Engineer — DataStartup (2020–2022)
+- Trained and deployed NLP models for document classification (92% accuracy)
+- Built data pipelines processing 2M+ records daily with Apache Spark
+- Implemented MLOps CI/CD with MLflow and Docker
+
+### Software Engineer — WebAgency (2018–2020)
+- Developed REST APIs in Python/FastAPI and React frontends
+- Integrated third-party APIs and payment systems for e-commerce clients
+
+## Skills
+Python, CrewAI, LangChain, OpenAI API, FastAPI, React, PostgreSQL, AWS, Docker,
+Kubernetes, RAG, Vector Databases, MLOps, Git
+
+## Education
+B.S. Computer Science — University of California, Berkeley (2018)

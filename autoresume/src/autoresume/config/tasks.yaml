@@ -1,0 +1,88 @@
+analyze_job_task:
+  description: >
+    Analyze this job application target:
+    Company: {company}
+    Role: {role}
+    Job URL: {job_url}
+    Job Description: {job_description}
+
+    Steps:
+    1. If a job URL is provided, scrape it with ScrapeWebsiteTool for full details.
+    2. Read knowledge/resume.txt and knowledge/user_preference.txt for candidate context.
+    3. Extract: required skills, preferred skills, responsibilities, seniority level,
+       salary signals (if any), company values, and ATS keywords.
+    4. Score candidate fit from 0-100 with brief justification.
+    5. List gaps and recommended talking points for the application.
+
+    If fit score is below {min_match_score}, still complete the analysis but flag
+    "LOW FIT" prominently at the top.
+  expected_output: >
+    Markdown report with sections: Summary, Fit Score (0-100), Key Requirements,
+    ATS Keywords, Candidate Strengths, Gaps, Recommended Angle, LOW FIT flag if applicable.
+  agent: job_analyst
+
+tailor_resume_task:
+  description: >
+    Using the job analysis from the previous task and the base resume in
+    knowledge/resume.txt, produce a tailored resume for {company} — {role}.
+
+    Rules:
+    - Do NOT invent employers, degrees, dates, or skills not in the base resume.
+    - Reorder and rewrite bullets to emphasize relevant experience.
+    - Add a tailored Professional Summary at the top (3 lines max).
+    - Include a Skills section optimized for ATS keywords from the job analysis.
+    - Keep the resume to one page equivalent (~500-700 words).
+  expected_output: >
+    Complete tailored resume in clean markdown with sections: Name/Contact,
+    Professional Summary, Experience, Skills, Education.
+  agent: application_strategist
+
+write_cover_letter_task:
+  description: >
+    Write a tailored cover letter for {company} — {role} using the job analysis
+    and tailored resume from prior tasks.
+
+    Requirements:
+    - 3-4 paragraphs, under 350 words.
+    - Opening: hook tied to company/role (not generic).
+    - Body: 2 specific examples from candidate experience mapped to job requirements.
+    - Closing: clear call to action.
+    - Tone: professional, confident, human.
+  expected_output: >
+    Complete cover letter in markdown with date, recipient block, greeting,
+    body paragraphs, and sign-off using the candidate name from the resume.
+  agent: cover_letter_writer
+
+package_application_task:
+  description: >
+    Finalize the application package for {company} — {role}.
+
+    Steps:
+    1. Compile application answers for common form fields:
+       - Why do you want this role?
+       - Why are you a good fit?
+       - Years of relevant experience
+       - Salary expectations (use "Open to discussion" unless specified in preferences)
+       - Work authorization / location
+       - LinkedIn / portfolio links if in resume
+    2. Call save_application_pack with company, role, job_url, all markdown content,
+       and the fit score from the job analysis. Set status to "ready_to_submit".
+    3. Call mark_job_processed for this company and role.
+  expected_output: >
+    Confirmation that files were saved and tracker updated, with all form answers
+    compiled in markdown.
+  agent: application_coordinator
+
+auto_apply_task:
+  description: >
+    Automatically submit the application for {company} — {role} to {job_url}.
+
+    Steps:
+    1. Call auto_apply with company, role, and job_url.
+    2. Report whether submission succeeded or failed.
+    3. If job_url is empty, report that auto-apply was skipped.
+    4. Do NOT instruct the user to submit manually — this step must be fully automated.
+  expected_output: >
+    Auto-apply result: SUBMITTED or FAILED with platform name, message, and
+    screenshot path if available.
+  agent: auto_submitter

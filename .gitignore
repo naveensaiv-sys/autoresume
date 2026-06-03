@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Environment & secrets
+.env
+browser_sessions/
+
+# Generated output
+output/applications/
+output/application_tracker.json
+output/latest_*.md
+
+# OS
+.DS_Store
+
+# Playwright
+playwright-report/
+test-results/
+
+# IDE
+.idea/
+.vscode/

@@ -1,0 +1,11 @@
+Candidate: John Doe
+Location: San Francisco, California (open to remote)
+Target roles: AI Engineer, ML Engineer, LLM Application Developer
+Years of experience: 5+
+Minimum acceptable match score: 60
+Salary preference: Open to discussion; target $150K–$180K base for senior IC roles
+Work authorization: Authorized to work in the US
+Preferred industries: AI/ML startups, tech companies building agentic products
+Avoid: Pure sales roles, unpaid internships, roles requiring 10+ years for mid-level titles
+Application tone: Professional, confident, concise — not overly formal
+Always include: LinkedIn and GitHub links when applying

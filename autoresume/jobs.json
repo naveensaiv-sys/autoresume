@@ -1,0 +1,18 @@
+[
+  {
+    "company": "Anthropic",
+    "role": "Member of Technical Staff, Applied AI",
+    "url": "https://boards.greenhouse.io/anthropic/jobs/example",
+    "description": "Build production AI systems using LLMs. Requirements: strong Python, experience shipping ML products, familiarity with agent frameworks. SF or remote.",
+    "status": "pending",
+    "min_match_score": 65
+  },
+  {
+    "company": "OpenAI",
+    "role": "Software Engineer, Applied",
+    "url": "https://jobs.lever.co/openai/example",
+    "description": "Design and deploy AI-powered features. 3+ years Python, experience with LLM APIs, strong system design skills.",
+    "status": "pending",
+    "min_match_score": 60
+  }
+]

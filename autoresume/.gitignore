@@ -1,0 +1,8 @@
+.env
+__pycache__/
+.DS_Store
+browser_sessions/
+output/applications/
+output/application_tracker.json
+output/latest_application_checklist.md
+output/latest_auto_apply_result.md
